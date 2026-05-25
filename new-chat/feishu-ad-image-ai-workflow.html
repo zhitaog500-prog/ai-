@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>广告图片生成ai工作流｜飞书附件页</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #65727a;
+      --line: #d8e0e4;
+      --paper: #f7f7f0;
+      --panel: #ffffff;
+      --accent: #0f766e;
+      --accent-dark: #0b514c;
+      --warm: #b54636;
+      --blue: #2f5d8c;
+      --soft: #e8f3f1;
+      --shadow: 0 18px 48px rgba(23, 32, 38, .12);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(232, 243, 241, .9), transparent 360px),
+        var(--paper);
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    textarea,
+    select { font: inherit; }
+
+    button { cursor: pointer; }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 42px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 22px 0;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--blue));
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 42px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .sub {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .feishu-box {
+      border: 1px solid #cfe0dc;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: 0 5px 18px rgba(23, 32, 38, .06);
+      padding: 14px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .feishu-box h2 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .feishu-box p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .btn {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--ink);
+      padding: 9px 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 1px 0 rgba(23, 32, 38, .05);
+    }
+
+    .btn.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn.danger {
+      border-color: #edc9c3;
+      color: var(--warm);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 5px 18px rgba(23, 32, 38, .06);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 16px 16px 0;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .hint {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .form {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      padding: 10px 11px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, .14);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .upload {
+      border: 1.5px dashed #b9c8cc;
+      border-radius: 8px;
+      background: #fbfcf8;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .upload-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .file-name {
+      color: var(--muted);
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .thumb {
+      min-height: 84px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(45deg, #eef2f3 25%, transparent 25%),
+        linear-gradient(-45deg, #eef2f3 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #eef2f3 75%),
+        linear-gradient(-45deg, transparent 75%, #eef2f3 75%),
+        #fff;
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      padding: 8px;
+      aspect-ratio: 1;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .pill.active {
+      border-color: var(--accent);
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+    }
+
+    .work {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-panel {
+      min-height: 392px;
+      display: grid;
+      grid-template-columns: minmax(240px, .88fr) minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .mock {
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 22% 24%, rgba(255, 255, 255, .68), transparent 30%),
+        linear-gradient(135deg, #0f766e 0%, #27547a 58%, #b54636 100%);
+      min-height: 392px;
+    }
+
+    .poster {
+      width: min(300px, 82%);
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display: grid;
+      grid-template-rows: 1fr auto auto;
+      gap: 12px;
+      transform: rotate(-2deg);
+    }
+
+    .poster-product {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, #ffffff, #eef7f5);
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      padding: 10px;
+    }
+
+    .poster-product img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .poster h3 {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 30px);
+      line-height: 1.08;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .poster p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quick {
+      padding: 24px;
+      display: grid;
+      align-content: center;
+      gap: 16px;
+    }
+
+    .quick h2 {
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.1;
+    }
+
+    .quick p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .steps {
+      display: grid;
+      gap: 9px;
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 850;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tab {
+      min-height: 46px;
+      border: 0;
+      border-right: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .tab:last-child { border-right: 0; }
+
+    .tab.active {
+      color: var(--accent-dark);
+      background: var(--soft);
+      box-shadow: inset 0 -3px 0 var(--accent);
+    }
+
+    .tab-body {
+      display: none;
+      padding: 16px;
+    }
+
+    .tab-body.active { display: grid; gap: 14px; }
+
+    .prompt-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 13px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #28343a;
+      background: #fbfcf8;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px;
+      font-size: 13px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .note {
+      border: 1px solid #eed8b8;
+      background: #fff7e7;
+      color: #6f4d1e;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    .check {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      margin: 1px 0 0;
+      flex: 0 0 auto;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      max-width: min(360px, calc(100vw - 36px));
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: .2s ease;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .grid,
+      .hero-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .mock {
+        min-height: 330px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        width: min(100% - 24px, 1180px);
+        padding-top: 12px;
+      }
+
+      header {
+        grid-template-columns: 1fr;
+      }
+
+      .top-actions,
+      .split,
+      .mini-grid,
+      .tabs,
+      .feishu-box {
+        grid-template-columns: 1fr;
+      }
+
+      .top-actions {
+        display: grid;
+      }
+
+      .tab {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tab:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">AI</div>
+        <div>
+          <h1>广告图片生成ai工作流</h1>
+          <p class="sub">飞书文档附件版：上传白底产品图，写一句要求，生成 5-10 张广告图片任务。</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="copyAll" type="button">复制全部任务</button>
+        <button class="btn primary" id="copyFeishuGuide" type="button">复制飞书说明</button>
+      </div>
+    </header>
+
+    <section class="feishu-box">
+      <div>
+        <h2>飞书分享方式</h2>
+        <p>把这个 HTML 文件上传到飞书文档作为附件，并在文档里写一句“下载附件后用浏览器打开即可使用”。附件页不依赖服务器，适合发给小白直接照着操作。</p>
+      </div>
+      <button class="btn" id="copyFeishuText" type="button">复制文档文案</button>
+    </section>
+
+    <main class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>只填这几项</h2>
+          <p class="hint">不知道怎么写，就把你的想法按口语填进去。</p>
+        </div>
+        <div class="form">
+          <label class="upload">
+            产品白底图
+            <div class="upload-line">
+              <input id="productImage" type="file" accept="image/*">
+              <span class="file-name" id="productFile">未上传</span>
+            </div>
+            <div class="thumbs">
+              <div class="thumb" id="productThumb">白底产品图</div>
+              <div class="thumb">抠图清晰</div>
+              <div class="thumb">主体完整</div>
+            </div>
+          </label>
+
+          <label class="upload">
+            参考图，可选
+            <div class="upload-line">
+              <input id="refImages" type="file" accept="image/*" multiple>
+              <span class="file-name" id="refFile">未上传</span>
+            </div>
+            <div class="thumbs" id="refThumbs">
+              <div class="thumb">风格参考</div>
+              <div class="thumb">构图参考</div>
+              <div class="thumb">色调参考</div>
+            </div>
+          </label>
+
+          <label>
+            你想要什么广告图？
+            <textarea id="idea">海边风格广告图文，清爽夏天，突出便携、防晒、适合旅行拍照，画面高级干净。</textarea>
+          </label>
+
+          <div class="split">
+            <label>
+              生成张数
+              <select id="count">
+                <option value="5">5 张</option>
+                <option value="6">6 张</option>
+                <option value="8" selected>8 张</option>
+                <option value="10">10 张</option>
+              </select>
+            </label>
+            <label>
+              图片比例
+              <select id="ratio">
+                <option>1:1 小红书/电商</option>
+                <option selected>3:4 小红书竖图</option>
+                <option>4:5 信息流</option>
+                <option>9:16 竖屏封面</option>
+                <option>16:9 横版头图</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            产品名，可选
+            <input id="productName" value="便携防晒喷雾" maxlength="60">
+          </label>
+
+          <label>
+            必须出现的卖点，可选
+            <input id="sellingPoints" value="清爽不粘腻、方便随身携带、户外旅行适用" maxlength="120">
+          </label>
+
+          <div>
+            <p class="hint" style="margin-bottom:8px">常用风格</p>
+            <div class="pills">
+              <button class="pill active" data-style="海边清爽" type="button">海边清爽</button>
+              <button class="pill" data-style="高级杂志" type="button">高级杂志</button>
+              <button class="pill" data-style="电商爆款" type="button">电商爆款</button>
+              <button class="pill" data-style="生活方式" type="button">生活方式</button>
+              <button class="pill" data-style="节日促销" type="button">节日促销</button>
+            </div>
+          </div>
+
+          <button class="btn danger" id="resetDemo" type="button">恢复示例</button>
+        </div>
+      </section>
+
+      <section class="work">
+        <section class="panel hero-panel">
+          <div class="mock">
+            <div class="poster">
+              <div class="poster-product" id="posterProduct">上传产品图后显示预览</div>
+              <h3 id="posterTitle">海边风格广告图文</h3>
+              <p id="posterText">系统会把你的描述拆成多张不同构图的广告图任务。</p>
+            </div>
+          </div>
+          <div class="quick">
+            <h2>给小白的 3 步用法</h2>
+            <p>把这个页面链接发给同事或客户，对方只要按顺序操作，就能稳定产出一批广告图候选。</p>
+            <div class="steps">
+              <div class="step"><span class="num">1</span><span>上传产品白底图，参考图可传也可不传。</span></div>
+              <div class="step"><span class="num">2</span><span>写一句需求，比如“海边风格广告图文，突出防晒和旅行”。</span></div>
+              <div class="step"><span class="num">3</span><span>复制下面任务，发给 ChatGPT、即梦、豆包、Midjourney 或其他出图工具生成。</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="tabs">
+            <button class="tab active" data-tab="tasks" type="button">生成任务</button>
+            <button class="tab" data-tab="guide" type="button">操作说明</button>
+            <button class="tab" data-tab="qa" type="button">出图检查</button>
+          </div>
+
+          <div class="tab-body active" id="tasks">
+            <div class="note">先把产品白底图作为主参考图上传到你的出图工具；如果有参考图，也一起上传。然后逐条复制任务生成，每条出 1 张。</div>
+            <div class="prompt-list" id="taskList"></div>
+          </div>
+
+          <div class="tab-body" id="guide">
+            <div class="mini-grid">
+              <div class="card">
+                <h3>适合发给小白的话术</h3>
+                <pre id="simpleGuide"></pre>
+              </div>
+              <div class="card">
+                <h3>给出图工具的统一要求</h3>
+                <pre id="basePrompt"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-body" id="qa">
+            <div class="note">选图时不要只看“好不好看”，更要看产品有没有变形、卖点有没有空间排版。</div>
+            <div id="qaList" class="prompt-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const state = { style: "海边清爽", productImage: "", refCount: 0 };
+
+    const sceneAngles = [
+      "产品放在浅色沙滩和海浪边缘，阳光自然，留出上方标题区",
+      "产品立在透明亚克力台面上，背景是远处海平线和柔和天空",
+      "旅行包、墨镜、贝壳作为轻量道具，产品保持最大视觉焦点",
+      "近景产品质感特写，背景虚化成海边度假氛围",
+      "俯拍夏日出行物品平铺，产品在中心，四周留白干净",
+      "模特手持产品但不遮挡瓶身，背景为海边步道和自然光",
+      "高级杂志封面感，产品居中，低饱和蓝白配色",
+      "电商主图构图，产品大、卖点区域清楚、背景保持清爽",
+      "社交媒体封面构图，右侧产品，左侧保留中文标题和卖点",
+      "促销活动图构图，底部预留价格和行动按钮区域"
+    ];
+
+    const qaItems = [
+      "产品外形、颜色、包装文字没有明显变形。",
+      "画面里不要让 AI 直接生成小字，中文标题后期再加。",
+      "产品足够大，手机屏幕上 1 秒能看清是什么。",
+      "背景符合描述，例如海边、旅行、夏天或指定参考风格。",
+      "至少保留一块干净区域放标题、卖点和购买按钮。",
+      "没有夸大功效、虚假认证、绝对化承诺。",
+      "5-10 张里至少保留 3 张不同构图，方便后续 A/B 测试。"
+    ];
+
+    function value(id) {
+      return $("#" + id).value.trim();
+    }
+
+    function brief() {
+      return {
+        idea: value("idea"),
+        count: Number(value("count")),
+        ratio: value("ratio"),
+        productName: value("productName") || "这个产品",
+        sellingPoints: value("sellingPoints"),
+        style: state.style,
+        hasProductImage: Boolean(state.productImage),
+        refCount: state.refCount
+      };
+    }
+
+    function encodeShareState(data) {
+      const shareData = {
+        idea: data.idea,
+        count: data.count,
+        ratio: data.ratio,
+        productName: data.productName,
+        sellingPoints: data.sellingPoints,
+        style: data.style
+      };
+      return btoa(unescape(encodeURIComponent(JSON.stringify(shareData))));
+    }
+
+    function decodeShareState(hash) {
+      if (!hash.startsWith("#workflow=")) return null;
+      try {
+        return JSON.parse(decodeURIComponent(escape(atob(hash.replace("#workflow=", "")))));
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function applyShareState() {
+      const data = decodeShareState(window.location.hash);
+      if (!data) return;
+      if (data.idea) $("#idea").value = data.idea;
+      if (data.count) $("#count").value = String(data.count);
+      if (data.ratio) $("#ratio").value = data.ratio;
+      if (data.productName) $("#productName").value = data.productName;
+      if (data.sellingPoints) $("#sellingPoints").value = data.sellingPoints;
+      if (data.style) {
+        state.style = data.style;
+        document.querySelectorAll(".pill").forEach((item) => item.classList.toggle("active", item.dataset.style === state.style));
+      }
+    }
+
+    function buildShareLink() {
+      const data = brief();
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}#workflow=${encodeShareState(data)}`;
+    }
+
+    function buildBasePrompt(data) {
+      const refText = data.refCount ? `参考上传的 ${data.refCount} 张参考图的风格、构图或色调。` : "没有参考图时，请按文字描述自由创作。";
+      return `主参考图：使用上传的白底产品图，必须保持产品外形、包装、颜色和比例真实。
+需求描述：${data.idea}
+产品名：${data.productName}
+卖点：${data.sellingPoints || "按需求描述提炼 2-3 个卖点"}
+画幅：${data.ratio}
+风格：${data.style}
+参考图：${refText}
+统一要求：广告图干净、商业感强、产品主体清晰，不要生成可读小字，不要改变产品结构，预留中文标题和卖点排版空间。`;
+    }
+
+    function buildTask(data, index) {
+      const scene = sceneAngles[index % sceneAngles.length];
+      return `生成第 ${index + 1} 张广告图。
+${buildBasePrompt(data)}
+这一张的画面方向：${scene}。
+出图目标：可作为广告主图候选，产品清晰，背景有氛围但不抢主体。`;
+    }
+
+    function buildAllTasks(data) {
+      return Array.from({ length: data.count }, (_, index) => buildTask(data, index));
+    }
+
+    function renderTasks() {
+      const data = brief();
+      const tasks = buildAllTasks(data);
+      $("#taskList").innerHTML = tasks.map((task, index) => `
+        <article class="card">
+          <div class="card-head">
+            <h3>广告图 ${index + 1}</h3>
+            <button class="btn" data-copy="${index}" type="button">复制</button>
+          </div>
+          <pre>${task}</pre>
+        </article>
+      `).join("");
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", () => copyText(tasks[Number(button.dataset.copy)], `第 ${Number(button.dataset.copy) + 1} 条已复制`));
+      });
+      $("#basePrompt").textContent = buildBasePrompt(data);
+      $("#simpleGuide").textContent = `1. 上传白底产品图。
+2. 如果你有喜欢的海报、场景图、竞品图，上传为参考图。
+3. 选择张数和比例。
+4. 复制“生成任务”里的每一条，逐条发给出图工具。
+5. 从结果里挑 3 张最像广告的，再加真实中文标题、卖点和按钮。`;
+      $("#posterTitle").textContent = data.idea.split("，")[0] || "广告图文";
+      $("#posterText").textContent = data.sellingPoints || "系统会把你的描述拆成多张不同构图的广告图任务。";
+    }
+
+    function renderQa() {
+      $("#qaList").innerHTML = qaItems.map((item) => `
+        <label class="check"><input type="checkbox"><span>${item}</span></label>
+      `).join("");
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 1700);
+    }
+
+    async function copyText(text, message) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(message);
+      } catch (error) {
+        showToast("浏览器不允许自动复制，可手动选中文本复制");
+      }
+    }
+
+    function readImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = () => callback(reader.result);
+      reader.readAsDataURL(file);
+    }
+
+    $("#productImage").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      $("#productFile").textContent = file.name;
+      readImage(file, (src) => {
+        state.productImage = src;
+        $("#productThumb").innerHTML = `<img alt="产品图预览" src="${src}">`;
+        $("#posterProduct").innerHTML = `<img alt="产品图预览" src="${src}">`;
+      });
+    });
+
+    $("#refImages").addEventListener("change", (event) => {
+      const files = Array.from(event.target.files).slice(0, 3);
+      state.refCount = event.target.files.length;
+      $("#refFile").textContent = state.refCount ? `${state.refCount} 张参考图` : "未上传";
+      if (!files.length) return;
+      $("#refThumbs").innerHTML = "";
+      files.forEach((file) => {
+        const box = document.createElement("div");
+        box.className = "thumb";
+        box.textContent = "读取中";
+        $("#refThumbs").appendChild(box);
+        readImage(file, (src) => {
+          box.innerHTML = `<img alt="参考图预览" src="${src}">`;
+        });
+      });
+      renderTasks();
+    });
+
+    ["idea", "count", "ratio", "productName", "sellingPoints"].forEach((id) => {
+      $("#" + id).addEventListener("input", renderTasks);
+      $("#" + id).addEventListener("change", renderTasks);
+    });
+
+    document.querySelectorAll(".pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach((item) => item.classList.remove("active"));
+        pill.classList.add("active");
+        state.style = pill.dataset.style;
+        renderTasks();
+      });
+    });
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((item) => item.classList.remove("active"));
+        document.querySelectorAll(".tab-body").forEach((item) => item.classList.remove("active"));
+        tab.classList.add("active");
+        $("#" + tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    $("#copyAll").addEventListener("click", () => {
+      const tasks = buildAllTasks(brief()).join("\\n\\n---\\n\\n");
+      copyText(tasks, "全部任务已复制");
+    });
+
+    function feishuDocText() {
+      return `广告图片生成ai工作流
+
+使用方式：
+1. 下载本飞书文档里的 HTML 附件。
+2. 用浏览器打开附件。
+3. 上传产品白底图；如果有参考图，也一起上传。
+4. 写一句广告图要求，例如“海边风格广告图文，突出便携和防晒”。
+5. 选择生成张数和图片比例。
+6. 复制生成任务，发给 ChatGPT、即梦、豆包、Midjourney 或其他出图工具。
+
+注意：
+图片文件不会被保存到文档里，每次使用时需要重新上传产品图。`;
+    }
+
+    $("#copyFeishuGuide").addEventListener("click", () => {
+      copyText(feishuDocText(), "飞书说明已复制");
+    });
+
+    $("#copyFeishuText").addEventListener("click", () => {
+      copyText(feishuDocText(), "文档文案已复制");
+    });
+
+    $("#resetDemo").addEventListener("click", () => {
+      $("#idea").value = "海边风格广告图文，清爽夏天，突出便携、防晒、适合旅行拍照，画面高级干净。";
+      $("#count").value = "8";
+      $("#ratio").value = "3:4 小红书竖图";
+      $("#productName").value = "便携防晒喷雾";
+      $("#sellingPoints").value = "清爽不粘腻、方便随身携带、户外旅行适用";
+      state.style = "海边清爽";
+      document.querySelectorAll(".pill").forEach((item) => item.classList.toggle("active", item.dataset.style === state.style));
+      renderTasks();
+    });
+
+    applyShareState();
+    renderTasks();
+    renderQa();
+  </script>
+</body>
+</html>
